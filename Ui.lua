@@ -1,3 +1,18 @@
+-- UI Pack Installer — execute este arquivo inteiro na Command Bar do Roblox Studio.
+-- Ele instala/atualiza o LocalScript que executa a interface quando o jogador entrar.
+-- A interface é criada em PlayerGui durante o Play; o código de execução fica em StarterPlayerScripts.
+
+local StarterPlayer = game:GetService("StarterPlayer")
+local scripts = StarterPlayer:WaitForChild("StarterPlayerScripts")
+
+local old = scripts:FindFirstChild("UIPackClient")
+if old then
+	old:Destroy()
+end
+
+local client = Instance.new("LocalScript")
+client.Name = "UIPackClient"
+client.Source = [==[
 -- UI Pack client (UI by UIverse): HUD + every screen, built at runtime.
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
@@ -2284,3 +2299,9 @@ UIS.InputBegan:Connect(function(i, gp)
 	if gp then return end
 	if i.KeyCode == Enum.KeyCode.Escape and current then closeAll() hud.Visible = true end
 end)
+
+]==]
+client.Parent = scripts
+
+print("[UIPack] Instalado com sucesso em StarterPlayer > StarterPlayerScripts > UIPackClient.")
+print("[UIPack] Pressione Play para executar a interface.")
